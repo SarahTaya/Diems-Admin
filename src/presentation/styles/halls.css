@@ -1,0 +1,385 @@
+/* /////////////////////sector///////////////////////////gg//// */
+
+.sector-card {
+  width: 150px;
+  min-height: 90px;
+  background-color: #f8fdf9;
+  border: 1px solid #5f9c7a;
+  border-radius: 18px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sector-top {
+  display: flex;
+  justify-content: center;
+}
+
+.sector-country {
+  background-color: #135e38;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sector-middle {
+  display: flex;
+  justify-content: center;
+}
+
+.sector-space {
+  color: #135e38;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sector-bottom {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sector-character {
+  width: 24px;
+  height: 24px;
+  border-radius: 20%;
+  background-color: #135e38;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ////////////////stallll/////////////////////////// */
+.stall-badge {
+  width: 110px;
+  height: 60px;
+  border: 1px solid #5f9c7a;
+  border-radius: 10px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+
+.stall-name {
+  display: block;
+  text-align: center;
+  font-size: 16px;
+  color: black;
+}
+
+.stall-character {
+  display: block;
+  text-align: left;
+  font-size: 16px;
+  color: black;
+}
+
+
+/*  ///////////////////////////////////////////////// الصفحة العامة ///////////////////////////////////////  */
+.halls-content-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 50px
+}
+
+.halls-left-section {
+  /* width: 65%; */
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+}
+
+.halls-right-section {
+  /* width: 32%; */
+  flex: 0.7;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.halls-left-section h2 {
+  color: #0b386d;
+  margin-bottom: 0px;
+}
+
+.green-btn {
+  border: none;
+  background-color: #43a574;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  width: 250px;
+  height: 50px;
+  font-size: 20px;
+}
+
+/* ///////////////////////////////////////// صفحة halls detel panel///////////////////////////////////////// */
+
+.halls-panel {
+  width: 100%;
+  height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 50px;
+  background-color: #e5f6ed;
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.halls-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.halls-header {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #1f4b8f;
+  padding: 0 8px 10px;
+  border-bottom: 1px solid #88b7a3;
+}
+
+.halls-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sector-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #88b7a3;
+}
+
+.sector-column {
+  display: flex;
+  justify-content: center;
+  padding-right: 2px;
+
+}
+
+.stalls-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stalls-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(75px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.add-stalls-btn {
+  align-self: stretch;
+  border: none;
+  background-color: #3fa46a;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+/* /////////////////////////////////////////// */
+.table-hall-actions {
+  width: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.action-icon {
+  width: 60px;
+  height: 60px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon.edit {
+  color: #43a674;
+
+}
+
+.action-icon.delete {
+  color: #ff2020;
+}
+
+/* ///////////////////////ستايل جديد للبتن/////////////////// */
+.new-style-forbtn {
+  margin-top: 5px;
+  width: 250px;
+  font-size: 20px;
+  width: 200px;
+
+}
+
+.style-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+}
+
+/* //////////////////////////////popup////////////////////// */
+.main-model {
+  position: fixed;
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(0.5px);
+  box-shadow: 6;
+
+}
+
+.center-model {
+  border-radius: 15px;
+  width: 700px;
+  height: 600px;
+  background-color: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e0cd8e;
+  padding: 20px;
+
+}
+
+.model-title {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+
+.close-model-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.model-title h1 {
+  font-size: 35px;
+  color: #0b386d;
+}
+
+.model-btn {
+  border-radius: 23px;
+  width: 150px;
+  height: 40px;
+  font-size: 20px;
+
+
+}
+
+.model-btn1 {
+  display: flex;
+  flex-direction: row;
+
+  justify-content: flex-end;
+  padding: 40px 50px;
+}
+
+
+
+
+/* الحقول */
+.field {
+  display: flex;
+  flex-direction: column;
+  
+margin: 8px 60px;
+}
+
+/* اللابل */
+.field label {
+  font-size: 20px;
+  color: #0b386d;
+  font-weight: bold;
+}
+
+/* الانبوت */
+.field  input,
+.field   textarea {
+  
+  height: 40px;
+  background-color: #d7f0e4;
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+
+/* textarea */
+.field textarea {
+  min-height: 100px;
+}
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #d7f0e4;
+  border-radius: 12px;
+  padding: 0 12px;
+}
+.icc {
+  font-size: 24px;
+  color: #0b386d;
+  flex-shrink: 0;
+}
+/* صف المساحة والطابق */
+.space-filde {
+  display: flex;
+  gap: 15px;
+}
+
+.space-filde .field {
+  flex: 1;
+}
+

@@ -1,0 +1,59 @@
+.companies-content {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+.filter-area {
+    background-color: white;
+    height: 15%;
+    padding-left: 40px;
+}
+
+.table-details-area {
+    height: 83%;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    padding: 10px 25px;
+    gap: 30px;
+}
+
+.company-table {
+    width: 70%;
+
+}
+
+.company-section {
+    width: 30%;
+    background-color: white;
+    border-radius: 15px;
+    border: 8px solid #a7dec3;
+}
+
+.logo-column {
+    width: 45px;
+    min-width: 45px;
+    max-width: 45px;
+
+}
+
+.logo-cell {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 30px;
+}
+
+.company-logo {
+    max-width: 45px;
+    max-height: 45px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+
+}

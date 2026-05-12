@@ -1,0 +1,252 @@
+.content-event {
+  width: 100%;
+  height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* ================= Details ================= */
+
+.detail-event {
+  flex: 0 0 25%;
+  height: 100%;
+  background-color: #f8f0df;
+  box-sizing: border-box;
+}
+
+.details-main-title {
+  margin: 0 0 8px 20px;
+  color: #0b386d;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.event-details-card {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 45px);
+  padding: 18px 16px 18px 40px;
+  border-radius: 18px;
+  background-color: white;
+  box-sizing: border-box;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.event-details-card::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 62px;
+  bottom: 48px;
+  width: 2px;
+  background-color: #0f6b3d;
+}
+
+.event-name-box {
+  margin-left: -28px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background-color: #b8e4c7;
+}
+
+.event-name-box h3 {
+  margin: 0;
+  color: #0f6b3d;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -25px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border: 3px solid #0f6b3d;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.timeline-content {
+  color: #0b386d;
+}
+
+.timeline-content span {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f6b3d;
+}
+
+.timeline-content p {
+  margin: 5px 0 0;
+  color: #0b386d;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.documents-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.pdf-icon {
+  width: 34px;
+  height: 42px;
+  background-color: #e51c23;
+  color: white;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-event-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 42px;
+  border: none;
+  border-radius: 18px 18px 0 0;
+  background-color: #f40f0f;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ================= Calendar ================= */
+
+.calendar-event {
+  flex: 1;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.calendar-title {
+  margin: 0 0 8px 0;
+  color: #0b386d;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.calendar-card {
+  height: calc(100% - 45px);
+  padding: 18px;
+  border: 1px solid #d8b85a;
+  border-radius: 18px;
+  background-color: white;
+  box-sizing: border-box;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.calendar-date {
+  margin: 0 0 12px 0;
+  color: #0f6b3d;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 75px repeat(7, 1fr);
+  grid-template-rows: 34px repeat(12, 48px);
+  width: 100%;
+  height: calc(100% - 40px);
+  border: 1px solid #0f6b3d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.calendar-empty-cell,
+.calendar-day,
+.calendar-time,
+.calendar-cell {
+  border-right: 1px solid #0f6b3d;
+  border-bottom: 1px solid #0f6b3d;
+  box-sizing: border-box;
+}
+
+.calendar-empty-cell {
+  background-color: #fffdf6;
+}
+
+.calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f6b3d;
+  font-size: 14px;
+  font-weight: 800;
+  background-color: #fffdf6;
+}
+
+.calendar-time {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  color: #0f6b3d;
+  font-size: 13px;
+  font-weight: 800;
+  background-color: #fffdf6;
+}
+
+.calendar-cell {
+  background-color: #ffffff;
+}
+
+.reservation-card {
+  margin: 5px;
+  padding: 7px;
+  border: none;
+  border-radius: 10px;
+  background-color: #c9d9ed;
+  cursor: pointer;
+  z-index: 5;
+  text-align: left;
+  box-shadow: 0 5px 12px rgba(7, 59, 114, 0.16);
+  overflow: hidden;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reservation-card.selected {
+  background-color: #b8e4c7;
+}
+
+.reservation-card h4 {
+  margin: 0 0 4px 0;
+  color: #0b386d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.reservation-card p {
+  margin: 0;
+  color: #111;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.15;
+}
