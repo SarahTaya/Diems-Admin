@@ -7,10 +7,12 @@ import Request from "../presentation/pages/dashboard/Request.jsx"
 import Dash from  "../presentation/pages/dashboard/dash.jsx"
 import Companies from "../presentation/pages/dashboard/Companies.jsx"
 import Halls from "../presentation/pages/dashboard/Halls.jsx"
-import ContentManagment from "../presentation/pages/dashboard/Contentmanagment.jsx"
+
 import Tickets from "../presentation/pages/dashboard/Tickets.jsx"
 import { ToastContainer } from "react-toastify"
 import EventManagment from "../presentation/pages/dashboard/EventManagment.jsx"
+import Statistics from "../presentation/pages/Statistics/statisticsPage/Statistics.jsx"
+import ContentManagmet from "../presentation/pages/contentManagment/contentmanagmentPage/ContentManagment.jsx"
 export default function AppRoutes(){
     return(
         <div>
@@ -22,13 +24,13 @@ export default function AppRoutes(){
         <Route path="/otp" element={<Otp/>}/>
         <Route path="/resetpass" element={<ResetPassword/>}/>
         <Route path="/dash" element={<Dash/>}>
-         <Route index element={<Request />} />
+         <Route index element={<Statistics />} />
           <Route path='requests' element={<Request/>}/>
          <Route path='companies' element={<Companies/>}/>
          <Route path='tickets' element={<Tickets/>}/>
          <Route path="halls" element={<Halls/>}/>
           <Route path='event' element={<EventManagment/>}/>
-          <Route path="content" element={<ContentManagment/>}/>
+          <Route path="content" element={<ContentManagmet/>}/>
          </Route>
     </Routes>
     </div>

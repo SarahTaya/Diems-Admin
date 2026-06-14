@@ -1,7 +1,7 @@
 import AuthButton from "../../component/auth/shared/AuthButton";
 import InputFildes from "../../component/auth/shared/inputFildes";
 import AuthbigTemplate from "../../component/auth/templates/AuthbigTemplate";
-import maradImage from "../../../image/o3.webp"
+import maradImage from "../../../image/o4.png"
 import { FaRegUser } from "react-icons/fa";
 import { MdLockOutline } from "react-icons/md";
 import fairLogo from "../../../image/logoo.webp";

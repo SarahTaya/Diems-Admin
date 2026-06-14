@@ -1,0 +1,212 @@
+.right-section{
+    height: 100%;
+    width: 50%;
+    background-color: #f8f0df;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0px 10px;
+}
+.transport-card {
+  height: 100%;
+  border-radius: 10px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px 40px;
+  box-sizing: border-box;
+}
+
+.transport-card h1 {
+  margin: 0;
+  color: #135e38;
+  font-size: 26px;
+}
+/*    /////////////////////////////////////جدولة   النقل///////////////////*/
+
+.transport-schedule{
+display: flex;
+  flex-direction: column;
+   /* background-color: #f7fbf8;
+  border-radius: 12px;
+  padding: 14px;
+   */
+}
+.transport-schedule h2{
+     margin: 0 0 5px 0;
+  color: #135e38;
+  font-size: 22px;
+}
+.transport-schedule-row {
+  display: flex;
+  flex-direction: row;
+    align-items: flex-end;
+  gap: 50px;
+  /* padding-left: 25px; */
+}
+
+
+.transport-select label {
+  text-align: center;
+  color: white;
+  font-size: 20px;
+  margin-bottom: 6px;
+
+}
+
+.transport-select {
+  /* background-color: #43a574; */
+   background-color: #43a574;
+  border-radius: 10px;
+  padding: 8px;
+  box-sizing: border-box;
+  
+}
+
+.transport-select .content-select {
+  background: transparent;
+  color: white;
+  border-top: 2px solid white;
+  border-radius: 0;
+  padding-top: 8px;
+  font-weight: 800;
+}
+.content-btn{
+    width: 90px;
+    font-size: 20px;
+    padding: 6px;
+  
+}
+/* //////////////////////list trip///////////////////////////////////////////// */
+.transport-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #135e38;
+  margin: 0;
+}
+
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+  width: 600px;
+}
+
+.trip-card {
+  width: 100%;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trip-icon-box {
+  width: 76px;
+  height: 68px;
+  border-radius: 14px;
+  background-color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trip-icon-box img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.trip-info {
+    width: 400px;
+  flex: 1;
+  background-color: #d7f0e3;
+  border-radius: 10px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  /* display: flex;
+  flex-direction: row;
+  gap: 10px; */
+}
+
+.trip-head,
+.trip-values {
+    
+   display: grid;
+   grid-template-columns: 1fr 0.6fr 0.8fr;
+  column-gap: 0px;
+  align-items: center;
+  text-align: center;
+  
+}
+
+.trip-head span {
+  color: #3aa66b;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  
+}
+
+.trip-values strong {
+  color: black;
+  
+  margin-top: 8px;
+   
+  font-size: 14px;
+}
+
+.platform-list,
+.time-list {
+  text-align: center;
+}
+
+.platform-list p,
+.time-list p {
+  margin: 0;
+  color: black;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.trip-action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.trip-action-btn img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.edit{
+ width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  color: #43a674;
+}
+.delet{
+ width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+ 
+  cursor: pointer;
+  font-size: 20px;
+  
+  color: #ff2020;
+}

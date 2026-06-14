@@ -1,0 +1,22 @@
+.main-statistics{
+    height: 100%;
+    width: 100%;
+    background-color: #f8f0df;
+    display: flex;
+    flex-direction: column;
+}
+.first-section{
+    background-color: #f8f0df;
+    height: 130px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+/* .second-section{
+    background-color: black;
+     height: 300px;
+}
+.third-section{
+    background-color: aqua;
+     height: 260px;
+} */

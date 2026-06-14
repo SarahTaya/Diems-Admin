@@ -8,6 +8,7 @@ export default function DashboardSectionLayout({
   rightContent,
   children,
   showContentPanel = true,
+  className = "" 
 }) {
   return (
     <div className="main-page">
@@ -25,7 +26,7 @@ export default function DashboardSectionLayout({
         </div>
       </div>
 
-       <div className="body-section">
+       <div className={`body-section ${className}`}>
   {showContentPanel ? (
     <ContentPanel>
       {children}

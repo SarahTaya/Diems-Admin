@@ -1,0 +1,126 @@
+.bottom-section {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 0px;
+  /* grid-template-columns: 1.15fr 1.25fr 1fr 1.2fr; */
+  gap: 12px;
+  height: 250px;
+  background-color: #f8f0df;
+  
+}
+
+.bottom-card {
+  height: 250px;
+  width: 370px;
+  background-color: white;
+  border-radius: 14px;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bottom-card h2 {
+    
+  margin: 0 0 20px;
+  color: #135e38;
+  font-size: 20px;
+  line-height: 0.95;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 800;
+}
+
+.donut-card-content {
+  height: calc(100% - 55px);
+  display: flex;
+  align-items: center;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legend-row i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.active-chart-wrapper {
+  width: 100%;
+  height: 170px;
+}
+
+.local-foreign-card h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.companies-count-row {
+  height: calc(100% - 45px);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.company-count-box {
+  width: 45%;
+  text-align: center;
+}
+
+.company-count-box h3 {
+  margin: 0 0 12px;
+  color: black;
+  font-size: 24px;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.company-icon-box {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 4px;
+  border-radius: 10px;
+  background-color: #f0f0f0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-icon-box img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.company-count-box strong {
+  display: block;
+  color: black;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.company-count-box span {
+  display: block;
+  color: black;
+  font-size: 23px;
+  font-weight: 800;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 125px;
+  background-color: #333;
+}

@@ -1,0 +1,50 @@
+.middle-section {
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  margin: 5px 33px;
+  height: 320px;
+  margin-bottom: 0px;
+  background-color: #f8f0df;
+}
+
+.chart-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card h2 {
+  margin: 0 0 18px;
+  color: #135e38;
+  font-size: 30px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+}
+
+
+.donut-card-content {
+  height: calc(100% - 65px);
+  display: flex;
+  align-items: center;
+}
+
+.large-chart {
+width: 750px;
+  
+  height: 310px;
+}
+
+.small-chart {
+    width: 700px;
+ 
+  height: 310px;
+}
+
+.chart-wrapper {
+  width: 100%;
+  
+  height: calc(100% - 60px);
+}

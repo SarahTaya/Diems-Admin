@@ -1,0 +1,48 @@
+.content-field label {
+  display: block;
+  margin-bottom: 6px;
+  /* color: #3aa66b; */
+   color: #2f9b63;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.content-input-box,
+.content-select,
+.content-textarea {
+  width: 100%;
+  /* background: #b7e2c9; */
+   background-color: #dff3e7;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  color: black;
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+}
+
+.content-input-box {
+  display: flex;
+  align-items: center;
+}
+
+.content-input-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-weight: 700;
+}
+
+.content-textarea {
+  min-height: 200px;
+  resize: none;
+  line-height: 1.5;
+}
+
+.input-icon {
+  margin-left: 10px;
+  cursor: pointer;
+}

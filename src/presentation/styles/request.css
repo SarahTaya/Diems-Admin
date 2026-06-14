@@ -37,6 +37,7 @@ display: flex;
 
 .section-top-left h1{
     color: #0b386d;
+    font-size: 40px;
   }
 .section-top-center{
 
@@ -168,7 +169,7 @@ display: flex;
 /* //////////////////////table/////////////////////// */
 .table-wrapper {
   width: 100%;
-  max-height: 500px;
+  height: 450px;
   
   border: 1.5px solid #0b386d;
   border-radius: 14px;
@@ -208,6 +209,7 @@ display: flex;
   font-weight: bold;
    border-bottom: 0.05px solid #e0cd8e;
    text-align: center;
+   
    max-width: 200px;
    max-height: 200px;
     white-space: normal;
