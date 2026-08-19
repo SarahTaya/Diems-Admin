@@ -2,15 +2,20 @@ import HallBtn from "./HallBtn";
 import SectorCard from "./SectorCard";
 import StallBadge from "./StallBadge";
 
-export default function HallDetailPanel({ sectors = [] }) {
+export default function HallDetailPanel({
+  sectors = [],
+  onAddStall,
+  onDeleteStall,
+  onDetachSector,
+}) {
 
   const stallColors = [
-  "#4f7cff",
-  "#c7d7ea",
-  "#ff7f81",
-  "white",
-  "#8e7dff",
-  "#e57373",
+  "var(--color-chart-blue)",
+  "var(--color-chart-mint)",
+  "var(--color-chart-pink)",
+  "var(--color-surface)",
+  "var(--color-chart-purple)",
+  "var(--color-chart-red)",
   
   
 ];
@@ -27,9 +32,8 @@ export default function HallDetailPanel({ sectors = [] }) {
             <div key={sector.id} className="sector-row">
               <div className="sector-column">
                 <SectorCard
-                  character={sector.character}
-                  space={sector.space}
-                  country={sector.country}
+                  name={sector.name}
+                  onDetach={() => onDetachSector?.(sector)}
                 />
               </div>
 
@@ -38,13 +42,17 @@ export default function HallDetailPanel({ sectors = [] }) {
                   {sector.stalls?.map((stall, index) => (
                     <StallBadge
                       key={stall.id}
-                      name={stall.name}
-                      character={stall.character}
-                       bgColor={stallColors[index % stallColors.length]}
+                      number={stall.number}
+                      size={stall.size}
+                      type={stall.type}
+                      bgColor={stallColors[index % stallColors.length]}
+                      onDelete={() => onDeleteStall?.(sector, stall)}
                     />
                   ))}
                 </div>
-<HallBtn>Add stalls</HallBtn>
+                <HallBtn onClick={() => onAddStall?.(sector)}>
+                  Add stalls
+                </HallBtn>
                 {/* <button className="add-stalls-btn">Add Stalls</button> */}
               </div>
             </div>

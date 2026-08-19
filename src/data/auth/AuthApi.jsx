@@ -1,9 +1,10 @@
 import { httpClient } from "../http/Client";
 
-export async function loginApi({identifier,password}) {
+export async function loginApi({identifier,password , fcm_token = null}) {
     const res=await httpClient.post("auth/login",{
         identifier,
-        password
+        password,
+        fcm_token,
     })
     return res.data;
 }

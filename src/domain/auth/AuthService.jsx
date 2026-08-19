@@ -1,18 +1,51 @@
 import Cookies from "universal-cookie";
 import { ForgetPasswordApi, loginApi, ResetPasswordApi, verifyOtpApi } from "../../data/auth/AuthApi";
+import { requestNotificationToken } from "../../infrastructure/firebase/notificationService";
 const cookies = new Cookies();
+// export async function LoginAdmin({ identifier, password  ,fcm_token = null}) {
+//     const data = await loginApi({ identifier, password,fcm_token, });
+
+//     const innerUser = data?.data;
+//     const token = innerUser?.token;
+
+//     if (!token) throw new Error("Token not found in response");
+
+//     cookies.set("token", token);
+
+//     return data;
+
+// }
+
 export async function LoginAdmin({ identifier, password }) {
-    const data = await loginApi({ identifier, password });
+  let fcmToken = null;
 
-    const innerUser = data?.data;
-    const token = innerUser?.token;
+  try {
+    fcmToken = await requestNotificationToken();
+  } catch (notificationError) {
+    console.warn(
+      "Could not get notification token:",
+      notificationError
+    );
+  }
 
-    if (!token) throw new Error("Token not found in response");
+  const data = await loginApi({
+    identifier,
+    password,
+    fcm_token: fcmToken,
+  });
 
-    cookies.set("token", token);
+  const innerUser = data?.data;
+  const token = innerUser?.token;
 
-    return data;
+  if (!token) {
+    throw new Error("Token not found in response");
+  }
 
+  cookies.set("token", token, {
+    path: "/",
+  });
+
+  return data;
 }
 //////////////////////////// forgetpass
 export async function ForgetPasswordAdmin({identifier}) {

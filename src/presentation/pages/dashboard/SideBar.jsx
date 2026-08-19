@@ -8,9 +8,14 @@ import halls from "../../../image/halls.png";
 import seet from "../../../image/seet.png";
 import warning from "../../../image/warning.png";
 import content from "../../../image/content.png";
-export default function SideBar(){
+export default function SideBar({ onNavigate }){
     return(
-        <div className="side-bar1">
+        <div
+          className="side-bar1"
+          onClick={(event) => {
+            if (event.target.closest("a")) onNavigate?.();
+          }}
+        >
         <div className="list-sidebar">
              <NavLink
           to="/dash"
@@ -49,6 +54,14 @@ export default function SideBar(){
          Tickets
         </NavLink>
 
+        <NavLink
+          to="/dash/sectors"
+          className={({ isActive }) => (isActive ? " item-ee active" : "item-ee")}
+        >
+           <img src={halls} alt="dashboard icon" className="side-icon" />
+          Manage Sectors
+        </NavLink>
+
          <NavLink
           to="/dash/halls"
           className={({ isActive }) => (isActive ? " item-ee active" : "item-ee")}
@@ -65,7 +78,7 @@ export default function SideBar(){
          Event Managment
         </NavLink>
 
-         <NavLink
+        <NavLink
           to="/dash/content"
           className={({ isActive }) => (isActive ? " item-ee active" : "item-ee")}
         >
@@ -75,20 +88,21 @@ export default function SideBar(){
         </div>
         <div className="managment">
 
-            <NavLink
-          to="/dashboard/trips"
+        <NavLink
+          to="/dash/backups"
           className={({ isActive }) => (isActive ? " item-ee active" : "item-ee")}
         >
-           <img src={seet} alt="dashboard icon" className="side-icon" />
-          Setting
+           <img src={seet} alt="backup icon" className="side-icon" />
+          Backup
         </NavLink>
 
+
         <NavLink
-          to="/dashboard/trips"
+          to="/dash/activity-logs"
           className={({ isActive }) => (isActive ? " item-ee active" : "item-ee")}
         >
            <img src={warning} alt="dashboard icon" className="side-icon" />
-         Errors 
+         Activity Log
         </NavLink>
         </div>
         </div>

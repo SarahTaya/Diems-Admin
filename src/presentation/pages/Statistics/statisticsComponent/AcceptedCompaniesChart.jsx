@@ -1,11 +1,10 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import '../statisticsStyle/bottom.css'
-const data = [
-  { name: "Accepting", value: 80, color: "#45a66f" },
-  { name: "Refused", value: 20, color: "#e11d1d" },
-];
-
-export default function AcceptedCompaniesChart() {
+export default function AcceptedCompaniesChart({ data }) {
+  const chartData = [
+    { name: "Accepting", value: data?.accepted ?? 0, color: "var(--color-chart-green)" },
+    { name: "Refused", value: data?.rejected ?? 0, color: "var(--color-chart-red)" },
+  ];
   return (
     <div className="bottom-card">
       <h2>Percentage of accepted and rejected companies</h2>
@@ -14,13 +13,13 @@ export default function AcceptedCompaniesChart() {
         <ResponsiveContainer width="65%" height={190}>
           <PieChart>
             <Pie
-              data={data}
+              data={chartData}
               dataKey="value"
               innerRadius={55}
               outerRadius={78}
               paddingAngle={2}
             >
-              {data.map((item) => (
+              {chartData.map((item) => (
                 <Cell key={item.name} fill={item.color} />
               ))}
             </Pie>
@@ -29,7 +28,7 @@ export default function AcceptedCompaniesChart() {
         </ResponsiveContainer>
 
         <div className="chart-legend">
-          {data.map((item) => (
+          {chartData.map((item) => (
             <div className="legend-row" key={item.name}>
               <span>{item.name}</span>
               <i style={{ backgroundColor: item.color }}></i>

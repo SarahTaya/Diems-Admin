@@ -8,6 +8,9 @@ export default function InputFildes({
   value,
   onChange,
   icon,
+  autoComplete,
+  onIconClick,
+  iconLabel,
 }) {
   return (
     <div className="filde">
@@ -20,9 +23,15 @@ export default function InputFildes({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
+          autoComplete={autoComplete}
         />
 
-        {icon && <span className="auth-input-icon">{icon}</span>}
+        {icon && (onIconClick ? (
+          <button type="button" className="auth-input-icon auth-input-icon-button"
+            onClick={onIconClick} aria-label={iconLabel} title={iconLabel}>
+            {icon}
+          </button>
+        ) : <span className="auth-input-icon">{icon}</span>)}
       </div>
     </div>
   );

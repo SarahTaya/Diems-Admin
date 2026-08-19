@@ -1,3 +1,5 @@
+@import "./presentation/styles/colors.css";
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -63,6 +65,18 @@ body {
    overflow: hidden;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+input,
+textarea,
+select {
+  color: var(--color-text-main);
+}
+
 
 
 /* 
@@ -80,5 +94,3 @@ body {
   flex-direction: column;
   box-sizing: border-box;
 } */
-
-

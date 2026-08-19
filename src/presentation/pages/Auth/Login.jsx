@@ -3,17 +3,27 @@ import InputFildes from "../../component/auth/shared/inputFildes";
 import AuthbigTemplate from "../../component/auth/templates/AuthbigTemplate";
 import maradImage from "../../../image/o4.png"
 import { FaRegUser } from "react-icons/fa";
-import { MdLockOutline } from "react-icons/md";
+import { MdLockOpen, MdLockOutline } from "react-icons/md";
 import fairLogo from "../../../image/logoo.webp";
 import logo from "../../../image/logo.svg";
 import { useNavigate } from "react-router-dom";
 import { LoginAdmin } from "../../../domain/auth/AuthService";
 import { showErrorToast, showSuccessToast } from "../../../config/toastService";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export default function Login() {
 const [loading, setLoading] = useState(false);
 const [identifier, setIdentifier] = useState("");
 const [password,setPassword]=useState("");
+const [showPassword, setShowPassword] = useState(false);
+const [rememberMe, setRememberMe] = useState(false);
+
+useEffect(() => {
+  const rememberedIdentifier = localStorage.getItem("rememberedAdminIdentifier");
+  if (rememberedIdentifier) {
+    setIdentifier(rememberedIdentifier);
+    setRememberMe(true);
+  }
+}, []);
     /// //////////الربط//////////////////////////////////////////////////////////////////////////////////////
 
 async function handleSubmit(e) {
@@ -22,6 +32,11 @@ setLoading(true);
 try{
 
 const data=await LoginAdmin({identifier,password})
+if (rememberMe) {
+  localStorage.setItem("rememberedAdminIdentifier", identifier);
+} else {
+  localStorage.removeItem("rememberedAdminIdentifier");
+}
 showSuccessToast(data?.message)
 console.log("data is====>",data);
 
@@ -54,6 +69,7 @@ navigate("/dash");
                
                     label="User Name"
                     placeholder="enter your name"
+                autoComplete="username"
                 icon={<FaRegUser />}
                 
 
@@ -63,8 +79,12 @@ navigate("/dash");
                  value={password}
                 onChange={(e)=>setPassword(e.target.value)}
                     label="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="* * * * * * * * *"
-                 icon={<MdLockOutline />}
+                 autoComplete="current-password"
+                 icon={showPassword ? <MdLockOpen /> : <MdLockOutline />}
+                 onIconClick={() => setShowPassword((visible) => !visible)}
+                 iconLabel={showPassword ? "Hide password" : "Show password"}
 
                 ></InputFildes>
 
@@ -72,12 +92,19 @@ navigate("/dash");
                 onClick={() => navigate("/forgetpass")}>Forgot Password?</h3>
                 <label className="remember">
                     <span>remember me</span>
-                    <input type="checkbox" className="remember-checkbox" />
+                    <input
+                      type="checkbox"
+                      className="remember-checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
 
                 </label>
                 <AuthButton type="submit"
+                className="login-submit-btn"
+                disabled={loading}
 //onClick={() => navigate("/dash")}
-                >login</AuthButton>
+                >{loading ? "Logging in..." : "login"}</AuthButton>
 
             </form>
         </AuthbigTemplate>

@@ -1,28 +1,35 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import '../statisticsStyle/bottom.css'
-const data = [
-  { name: "Technology", value: 35, color: "#2563eb" },
-  { name: "Industrial", value: 25, color: "#f59e0b" },
-  { name: "Food", value: 20, color: "#8b5cf6" },
-  { name: "Culture", value: 15, color: "#06b6d4" },
-  { name: "Others", value: 5, color: "#10b981" },
+const colors = [
+  "#2563eb",
+  "#f59e0b",
+  "#8b5cf6",
+  "#06b6d4",
+  "#10b981",
+  "#ef4444",
+  "#ec4899",
+  "#84cc16",
+  "#14b8a6",
+  "#f97316",
+  "#6366f1",
+  "#eab308",
 ];
 
-export default function CompanySectorsChart() {
+export default function CompanySectorsChart({ data }) {
   return (
-    <div className="bottom-card">
+    <div className="bottom-card sectors-card">
       <h2>Companies Sectors</h2>
 
-      <div className="donut-card-content">
-        <ResponsiveContainer width="65%" height={190}>
+      <div className="donut-card-content sectors-card-content">
+        <ResponsiveContainer width="46%" height={175}>
           <PieChart>
             <Pie
               data={data}
               dataKey="value"
-              outerRadius={75}
+              outerRadius={68}
             >
-              {data.map((item) => (
-                <Cell key={item.name} fill={item.color} />
+              {data.map((item, index) => (
+                <Cell key={item.name} fill={colors[index % colors.length]} />
               ))}
             </Pie>
             <Tooltip />
@@ -30,10 +37,10 @@ export default function CompanySectorsChart() {
         </ResponsiveContainer>
 
         <div className="chart-legend">
-          {data.map((item) => (
+          {data.map((item, index) => (
             <div className="legend-row" key={item.name}>
               <span>{item.name}</span>
-              <i style={{ backgroundColor: item.color }}></i>
+              <i style={{ backgroundColor: colors[index % colors.length] }}></i>
             </div>
           ))}
         </div>

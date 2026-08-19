@@ -1,6 +1,6 @@
 import "../../../styles/request.css";
 
-export default function DataTable({ columns = [], data = [] ,selectedRowId = null,
+export default function DataTable({ columns = [], data = [], loading = false, selectedRowId = null,
   onRowClick,}) {
     return (
         <div className="table-wrapper">
@@ -14,7 +14,13 @@ export default function DataTable({ columns = [], data = [] ,selectedRowId = nul
                 </thead>
 
                 <tbody>
-                    {data.length > 0 ? (
+                    {loading ? (
+                        <tr>
+                            <td colSpan={columns.length} className="empty-table" aria-live="polite">
+                                Loading...
+                            </td>
+                        </tr>
+                    ) : data.length > 0 ? (
                         data.map((row, rowIndex) => (
                             <tr key={row.id ?? rowIndex} 
                               className={selectedRowId === row.id ? "row-selected" : ""}

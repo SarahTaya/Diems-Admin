@@ -6,40 +6,45 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const data = [
-  { name: "Families", value: 45, color: "#f59e0b" },
-  { name: "VIP", value: 25, color: "#0b386d" },
-  { name: "Dividual", value: 20, color: "#0f6b3d" },
-  { name: "Special", value: 10, color: "#ef4444" },
+const colors = [
+  "var(--color-chart-orange)",
+  "var(--color-chart-red)",
+  "var(--color-chart-purple)",
+  "var(--color-chart-cyan)",
 ];
 
-export default function TicketTypeDonutChart() {
+export default function TicketTypeDonutChart({ data = [] }) {
+  const chartData = data.map((item, index) => ({
+    ...item,
+    color: colors[index % colors.length],
+  }));
+
   return (
     <div className="donut-chart-layout">
       <div className="donut-chart">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data}
+              data={chartData}
               dataKey="value"
               nameKey="name"
-              innerRadius={28}
-              outerRadius={42}
+              innerRadius="55%"
+              outerRadius="82%"
               paddingAngle={2}
             >
-              {data.map((item) => (
+              {chartData.map((item) => (
                 <Cell key={item.name} fill={item.color} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip formatter={(value) => [`${value}%`, "Sales"]} />
           </PieChart>
         </ResponsiveContainer>
       </div>
 
       <div className="donut-legend">
-        {data.map((item) => (
+        {chartData.map((item) => (
           <div className="legend-item" key={item.name}>
-            <span>{item.name}</span>
+            <span>{item.name} ({item.value}%)</span>
             <i style={{ backgroundColor: item.color }}></i>
           </div>
         ))}

@@ -2,9 +2,12 @@ export default function InputTickets({label, id,
   type ="text",
   placeholder,
   value,
-  onChange,}){
+  onChange,
+  readOnly = false,
+  className = "",
+}){
     return(
-        <div className="input-ticket">
+        <div className={`input-ticket ${className}`}>
            {label &&<label htmlFor={id}>{label}</label>} 
 
 {type ==="textarea" ?(<textarea
@@ -13,6 +16,7 @@ export default function InputTickets({label, id,
           placeholder={placeholder}
           value={value}
           onChange={onChange}
+          readOnly={readOnly}
 >
 
 </textarea>)
@@ -24,6 +28,7 @@ export default function InputTickets({label, id,
           placeholder={placeholder}
           value={value}
           onChange={onChange}
+          readOnly={readOnly}
         />
 )
 }

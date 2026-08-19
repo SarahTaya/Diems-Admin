@@ -5,20 +5,21 @@
   margin: 5px 33px;
   height: 320px;
   margin-bottom: 0px;
-  background-color: #f8f0df;
+  background: transparent;
 }
 
 .chart-card {
-  background-color: white;
+  background: var(--color-panel-background);
+  border: 1px solid var(--color-panel-border);
   border-radius: 10px;
   padding: 20px;
   box-sizing: border-box;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 5px 16px var(--color-shadow-soft);
 }
 
 .chart-card h2 {
   margin: 0 0 18px;
-  color: #135e38;
+  color: var(--color-section-heading);
   font-size: 30px;
   font-family: "Cormorant Garamond", serif;
   font-weight: 700;
@@ -47,4 +48,59 @@ width: 750px;
   width: 100%;
   
   height: calc(100% - 60px);
+}
+
+/* ==================== RESPONSIVE - STATISTICS PAGE ==================== */
+@media (max-width: 1800px) {
+  .main-statistics .middle-section {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-statistics .large-chart,
+  .main-statistics .small-chart {
+    width: 100%;
+    min-width: 0;
+    height: 310px;
+  }
+
+  .main-statistics .chart-card h2 {
+    font-size: clamp(24px, 2vw, 30px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .main-statistics .middle-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .main-statistics .middle-section {
+    gap: 10px;
+  }
+
+  .main-statistics .chart-card {
+    height: 280px;
+    padding: 14px 10px;
+  }
+
+  .main-statistics .chart-card h2 {
+    margin-bottom: 12px;
+    font-size: clamp(20px, 6vw, 25px);
+    line-height: 1.05;
+  }
+
+  .main-statistics .chart-wrapper {
+    height: calc(100% - 54px);
+  }
+}
+
+@media (max-width: 420px) {
+  .main-statistics .chart-card {
+    height: 260px;
+  }
 }

@@ -9,14 +9,17 @@ import {
 } from "recharts";
 import '../statisticsStyle/bottom.css'
 
-const data = [
-  { name: "Samsung", value: 470, color: "#10b981" },
-  { name: "الضيف", value: 250, color: "#2563eb" },
-  { name: "الابتكار", value: 130, color: "#ef767a" },
-  { name: "المستقبل", value: 500, color: "#06b6d4" },
+const colors = [
+  "var(--color-chart-green)",
+  "var(--color-chart-blue)",
+  "var(--color-chart-pink)",
+  "var(--color-chart-cyan)",
 ];
 
-export default function MostActiveCompanyChart() {
+export default function MostActiveCompanyChart({ data }) {
+  const formatCompanyName = (name) =>
+    name.length > 20 ? `${name.slice(0, 18)}...` : name;
+
   return (
     <div className="bottom-card active-company-card">
       <h2>Most Active Company</h2>
@@ -26,20 +29,21 @@ export default function MostActiveCompanyChart() {
           <BarChart
             data={data}
             layout="vertical"
-            margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+            margin={{ top: 5, right: 12, left: 4, bottom: 5 }}
           >
             <XAxis type="number" hide />
             <YAxis
               type="category"
               dataKey="name"
-              width={80}
-              tick={{ fontSize: 12, fontWeight: 700 }}
+              width={125}
+              tickFormatter={formatCompanyName}
+              tick={{ fontSize: 10, fontWeight: 700, fill: "var(--color-chart-axis)" }}
             />
             <Tooltip />
 
             <Bar dataKey="value" barSize={14} radius={[0, 8, 8, 0]}>
-              {data.map((item) => (
-                <Cell key={item.name} fill={item.color} />
+              {data.map((item, index) => (
+                <Cell key={item.name} fill={colors[index % colors.length]} />
               ))}
             </Bar>
           </BarChart>

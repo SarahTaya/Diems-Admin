@@ -1,9 +1,22 @@
 import HallBtn from "../halls/HallBtn";
 import InputTickets from "./InputTickets";
-export default function Addticket({mode="add",ticket,onCancelEdit}){
+export default function Addticket({
+  mode = "add",
+  ticket,
+  onTicketChange,
+  onSave,
+  onCancelEdit,
+}){
     const isEdit= mode==="edit";
+    const handleChange = (field, value) => {
+      onTicketChange?.({
+        ...ticket,
+        [field]: value,
+      });
+    };
+
     return(
-        <div className="daily-code">
+        <div className="daily-code add-ticket-card">
             <div className="daily-title">
     <h1>{ isEdit ?"Edit Ticket" :"Add Ticket"}</h1>
 
@@ -13,29 +26,45 @@ export default function Addticket({mode="add",ticket,onCancelEdit}){
 <InputTickets
 label="Name"
 type="text"
-placeholder="ddddddd"
+placeholder="Enter ticket name"
 value={ticket?.ticketType || ""}
+onChange={(e) => handleChange("ticketType", e.target.value)}
 >
 </InputTickets>
 
+<div className="ticket-inline-fields">
 <InputTickets
 label="Price"
-type="text"
-placeholder="ddddddd"
+type="number"
+placeholder="Enter price"
 value={ticket?.price || ""}
+onChange={(e) => handleChange("price", e.target.value)}
 >
 </InputTickets>
 
 <InputTickets
-label="descreption"
+label="Persons count"
+type="number"
+placeholder="Enter persons count"
+value={ticket?.personsCount || ""}
+onChange={(e) => handleChange("personsCount", e.target.value)}
+>
+</InputTickets>
+</div>
+
+<InputTickets
+label="Description"
 type="textarea"
-placeholder="ddddddd"
+placeholder="Enter ticket description"
 value={ticket?.description || ""}
+onChange={(e) => handleChange("description", e.target.value)}
 >
 </InputTickets>
 
  <div className="ticket-form-actions">
-        <HallBtn className="ticket-btn">{isEdit ? "Update" : "Save"}</HallBtn>
+        <HallBtn type="button" className="ticket-btn" onClick={onSave}>
+          {isEdit ? "Update" : "Save"}
+        </HallBtn>
 
         {isEdit && (
           <button className="cancel-edit-btn" onClick={onCancelEdit}>

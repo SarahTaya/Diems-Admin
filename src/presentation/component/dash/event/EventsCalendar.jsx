@@ -1,100 +1,116 @@
-const days = ["Mon 14", "Tue 15", "Wed 16", "Thu 17", "Fri 18", "Sat 19", "Sun 20"];
-
-const hours = [
-  "9:00 AM",
-  "10:00 AM",
-  "11:00 AM",
-  "12:00 PM",
-  "1:00 PM",
-  "2:00 PM",
-  "3:00 PM",
-  "4:00 PM",
-  "5:00 PM",
-  "6:00 PM",
-  "7:00 PM",
-  "8:00 PM",
-];
-
 export default function EventsCalendar({
-  events,
-  selectedEventId,
+  dates = [],
+  dateRange = "Events timeline",
+  hours = [],
+  scheduleStart = 9 * 60,
+  events = [],
+  loading = false,
+  selectedSlotId,
   onSelectEvent,
+  onAddSlot,
 }) {
-  const startHour = 9;
+  const dateIndexes = new Map(
+    dates.map((date, index) => [date.key, index])
+  );
 
   return (
     <section className="calendar-event">
       <h2 className="calendar-title">Events & Seminar Scheduling</h2>
 
       <div className="calendar-card">
-        <h3 className="calendar-date">October 14-20-2026</h3>
-
-        <div className="schedule-grid">
-          <div
-            className="calendar-empty-cell"
-            style={{ gridColumn: 1, gridRow: 1 }}
-          />
-
-          {days.map((day, dayIndex) => (
-            <div
-              className="calendar-day"
-              key={day}
-              style={{
-                gridColumn: dayIndex + 2,
-                gridRow: 1,
-              }}
-            >
-              {day}
-            </div>
-          ))}
-
-          {hours.map((hour, hourIndex) => (
-            <div
-              className="calendar-time"
-              key={hour}
-              style={{
-                gridColumn: 1,
-                gridRow: hourIndex + 2,
-              }}
-            >
-              {hour}
-            </div>
-          ))}
-
-          {hours.map((hour, hourIndex) =>
-            days.map((day, dayIndex) => (
-              <div
-                className="calendar-cell"
-                key={`${day}-${hour}`}
-                style={{
-                  gridColumn: dayIndex + 2,
-                  gridRow: hourIndex + 2,
-                }}
-              />
-            ))
-          )}
-
-          {events.map((event) => {
-            const isSelected = event.id === selectedEventId;
-
-            return (
-              <button
-                key={event.id}
-                className={`reservation-card ${isSelected ? "selected" : ""}`}
-                style={{
-                  gridColumn: event.dayIndex + 2,
-                  gridRow: `${event.startHour - startHour + 2} / ${
-                    event.endHour - startHour + 2
-                  }`,
-                }}
-                onClick={() => onSelectEvent(event)}
-              >
-                <h4>{event.title}</h4>
-                <p>Place: {event.location}</p>
-              </button>
-            );
-          })}
+        <div className="calendar-card-header">
+          <h3 className="calendar-date">{dateRange}</h3>
+          <button type="button" className="add-slot-btn" onClick={onAddSlot}>
+            Add New Slot
+          </button>
         </div>
+
+        {loading ? (
+          <div className="calendar-state">Loading events timeline...</div>
+        ) : dates.length === 0 || hours.length === 0 ? (
+          <div className="calendar-state">No timeline found</div>
+        ) : (
+          <div className="schedule-scroll">
+            <div
+              className="schedule-grid"
+              style={{
+                gridTemplateColumns: `85px repeat(${dates.length}, minmax(90px, 1fr))`,
+                gridTemplateRows: `42px repeat(${hours.length}, minmax(38px, 1fr))`,
+                minWidth: `${85 + dates.length * 90}px`,
+              }}
+            >
+              <div
+                className="calendar-empty-cell"
+                style={{ gridColumn: 1, gridRow: 1 }}
+              />
+
+              {dates.map((day, dayIndex) => (
+                <div
+                  className="calendar-day"
+                  key={day.key}
+                  style={{ gridColumn: dayIndex + 2, gridRow: 1 }}
+                >
+                  {day.label}
+                </div>
+              ))}
+
+              {hours.map((hour, hourIndex) => (
+                <div
+                  className="calendar-time"
+                  key={hour.minutes}
+                  style={{ gridColumn: 1, gridRow: hourIndex + 2 }}
+                >
+                  {hour.label}
+                </div>
+              ))}
+
+              {hours.map((hour, hourIndex) =>
+                dates.map((day, dayIndex) => (
+                  <div
+                    className="calendar-cell"
+                    key={`${day.key}-${hour.minutes}`}
+                    style={{
+                      gridColumn: dayIndex + 2,
+                      gridRow: hourIndex + 2,
+                    }}
+                  />
+                ))
+              )}
+
+              {events.map((event) => {
+                const dayIndex = dateIndexes.get(event.date);
+                const startIndex = Math.round(
+                  (event.startMinutes - scheduleStart) / 60
+                );
+                const endIndex = Math.round(
+                  (event.endMinutes - scheduleStart) / 60
+                );
+                const isSelected = event.slotId === selectedSlotId;
+
+                if (dayIndex === undefined || endIndex <= startIndex) {
+                  return null;
+                }
+
+                return (
+                  <button
+                    type="button"
+                    key={event.slotId}
+                    className={`reservation-card ${event.isBooked ? "booked" : "available"
+                      } ${isSelected ? "selected" : ""}`}
+                    style={{
+                      gridColumn: dayIndex + 2,
+                      gridRow: `${startIndex + 2} / ${endIndex + 2}`,
+                    }}
+                    onClick={() => onSelectEvent(event)}
+                  >
+                    <h4>{event.title}</h4>
+                    {event.isBooked && <p>Place: {event.location}</p>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

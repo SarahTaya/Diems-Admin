@@ -2,12 +2,15 @@ import FiltersBar from "../share/FiltersBar";
 import StatusTabs from "../share/StatusTabs";
 import DateFilter from "../share/DateFilter";
 import SearchInput from "../share/SearchInput";
+import SelectFilter from "../share/SelectFilter";
 import "../../../styles/request.css";
 
 export default function RequestFilters({
   activeTab,
   activeStatus,
   onStatusChange,
+  activePaymentStatus,
+  onPaymentStatusChange,
   searchValue,
   onSearchChange,
   dateValue,
@@ -23,9 +26,25 @@ export default function RequestFilters({
             { label: "Pending", value: "pending" },
             { label: "Approved", value: "approved" },
             { label: "Rejected", value: "rejected" },
+            { label: "Expired", value: "expired" },
+            ...(activeTab === "companies"
+              ? [{ label: "Action Required", value: "action_required" }]
+              : [{ label: "Cancelled", value: "cancelled" }]),
           ]}
           activeItem={activeStatus}
           onChange={onStatusChange}
+        />
+
+        <SelectFilter
+          label="Payment Status"
+          options={[
+            { label: "All", value: "all" },
+            { label: "Paid", value: "paid" },
+            { label: "Partial Paid", value: "partial_paid" },
+            { label: "Unpaid", value: "unpaid" },
+          ]}
+          value={activePaymentStatus}
+          onChange={(event) => onPaymentStatusChange(event.target.value)}
         />
 
         <DateFilter

@@ -1,9 +1,0 @@
-.main-contentManagment{
-    height: 100%;
-    width: 100%;
-    
-    background-color: #f8f0df;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-}

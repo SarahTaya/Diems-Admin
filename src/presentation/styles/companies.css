@@ -3,34 +3,24 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    background-color: white;
+    background-color: var(--color-surface);
 }
 
 .filter-area {
-    background-color: white;
+    background-color: var(--color-surface);
     height: 15%;
     padding-left: 40px;
 }
 
 .table-details-area {
     height: 83%;
-    background-color: white;
-    display: flex;
-    flex-direction: row;
+    background-color: var(--color-surface);
     padding: 10px 25px;
-    gap: 30px;
 }
 
 .company-table {
-    width: 70%;
+    width: 100%;
 
-}
-
-.company-section {
-    width: 30%;
-    background-color: white;
-    border-radius: 15px;
-    border: 8px solid #a7dec3;
 }
 
 .logo-column {
@@ -56,4 +46,67 @@
     display: block;
     border-radius: 10px;
 
+}
+
+.company-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 30px;
+    border-radius: 999px;
+    color: var(--color-text-inverse);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.company-status-badge.active {
+    background-color: var(--color-brand-green-bright);
+}
+
+.company-status-badge.inactive {
+    background-color: var(--color-danger);
+}
+
+/* ==================== RESPONSIVE - JOINED COMPANIES ==================== */
+@media (max-width: 1800px) and (min-width: 601px) {
+    .main-page:has(.companies-content) .section-top-left {
+        margin-left: clamp(10px, 1.4vw, 22px);
+    }
+
+    .main-page:has(.companies-content) .section-top-left h1 {
+        font-size: clamp(26px, 1.8vw, 32px);
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .main-page:has(.companies-content) .section-top-right .logo1 {
+        width: clamp(72px, 8vw, 125px);
+        height: auto;
+    }
+}
+
+@media (max-width: 1300px) and (min-width: 601px) {
+    .main-page:has(.companies-content) .section-top-left h1 {
+        max-width: 310px;
+        font-size: clamp(24px, 2.4vw, 28px);
+        white-space: normal;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-page:has(.companies-content) .section-top-left {
+        margin-left: 6px;
+    }
+
+    .main-page:has(.companies-content) .section-top-left h1 {
+        font-size: clamp(17px, 4.7vw, 23px);
+        line-height: 1.08;
+        overflow-wrap: normal;
+    }
+
+    .main-page:has(.companies-content) .section-top-right .logo1 {
+        width: clamp(42px, 11vw, 58px);
+        height: auto;
+    }
 }

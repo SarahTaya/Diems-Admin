@@ -1,9 +1,12 @@
 import HallBtn from "../halls/HallBtn";
 import InputTickets from "./InputTickets";
 
-export default function DailyCode({}){
+export default function DailyCode({
+    code = "",
+    onGenerateCode,
+}){
     return(
-        <div className="daily-code">
+        <div className="daily-code gate-code-card">
 
 <div className="daily-title">
     <h1>Daily Gate Setting</h1>
@@ -11,19 +14,16 @@ export default function DailyCode({}){
 </div>
 <div className="daily-input">
     <InputTickets
-    label="daily authentication code"
+    label="Daily authentication code"
     type="text"
     placeholder="***************"
+    value={code}
+    readOnly
     ></InputTickets>
 
-<div className="updatecode-box">
- <InputTickets
-    label="update portal code "
-    type="text"
-     className="description-input"
-    ></InputTickets>
-    <HallBtn className="ticket-btn">Save</HallBtn>
-</div>
+    <HallBtn className="ticket-btn gate-code-btn" onClick={onGenerateCode}>
+      Update
+    </HallBtn>
    
 </div>
         </div>

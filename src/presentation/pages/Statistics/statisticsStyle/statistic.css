@@ -1,22 +1,104 @@
 .main-statistics{
     height: 100%;
     width: 100%;
-    background-color: #f8f0df;
+    background: transparent;
     display: flex;
     flex-direction: column;
 }
 .first-section{
-    background-color: #f8f0df;
+    background: transparent;
     height: 130px;
     display: flex;
     flex-direction: row;
     justify-content: space-around;
 }
 /* .second-section{
-    background-color: black;
+    background-color: var(--color-text-main);
      height: 300px;
 }
 .third-section{
-    background-color: aqua;
+    background-color: var(--color-info);
      height: 260px;
 } */
+
+/* ==================== RESPONSIVE - STATISTICS PAGE ==================== */
+@media (max-width: 1800px) {
+    .main-page:has(.main-statistics) {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .main-page:has(.main-statistics) .body-section {
+        height: auto;
+        min-height: 88%;
+    }
+
+    .main-statistics {
+        height: auto;
+        min-height: 100%;
+        gap: 12px;
+    }
+
+    .main-statistics .first-section {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .main-statistics .first-section > div {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .main-statistics .first-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-statistics .first-section > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .main-statistics .first-section > div:last-child .top-card-statistic {
+        max-width: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .main-page:has(.main-statistics) .section-top {
+        min-height: 80px;
+        height: auto;
+    }
+
+    .main-page:has(.main-statistics) .section-top-left {
+        margin: 20px 0 10px 16px;
+    }
+
+    .main-page:has(.main-statistics) .section-top-left h1 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .main-page:has(.main-statistics) .section-top-right {
+        margin-right: 12px;
+    }
+
+    .main-page:has(.main-statistics) .section-top-right img {
+        max-width: 80px;
+        height: auto;
+    }
+
+    .main-page:has(.main-statistics) .body-section {
+        padding: 12px;
+    }
+
+    .main-statistics .first-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .main-statistics .first-section > div:last-child {
+        grid-column: auto;
+    }
+}

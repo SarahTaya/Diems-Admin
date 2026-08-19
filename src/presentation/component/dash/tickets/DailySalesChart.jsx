@@ -21,19 +21,19 @@ export default function DailySalesChart() {
     <div className="mini-line-chart">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
-          <XAxis dataKey="time" tick={{ fontSize: 9 }} />
-          <YAxis tick={{ fontSize: 9 }} width={28} />
+          <XAxis dataKey="time" tick={{ fontSize: 9, fill: "var(--color-chart-axis)" }} />
+          <YAxis tick={{ fontSize: 9, fill: "var(--color-chart-axis)" }} width={28} />
           <Tooltip />
           <Line
             type="monotone"
   dataKey="sales"
-  stroke="#0f6b3d"
+  stroke="var(--color-chart-line)"
   strokeWidth={2}
-  dot={{ r: 4, fill: "#0f6b3d" }}
+  dot={{ r: 4, fill: "var(--color-chart-line)" }}
   label={{
     position: "top",
     fontSize: 10,
-    fill: "#0b386d",
+    fill: "var(--color-primary)",
   }}
           />
         </LineChart>

@@ -4,6 +4,7 @@ export default function RequestActionsCell({
   row,
   onViewDetails,
   onChangeStatus,
+  statusUpdating = false,
 }) {
   return (
     <div className="table-actions">
@@ -18,9 +19,10 @@ export default function RequestActionsCell({
       <button
         type="button"
         className="action-btn status-btn"
+        disabled={statusUpdating}
         onClick={() => onChangeStatus(row)}
       >
-        Change Status
+        {statusUpdating ? "Updating..." : "Change Status"}
       </button>
     </div>
   );

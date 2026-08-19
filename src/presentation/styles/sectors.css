@@ -1,0 +1,170 @@
+.sectors-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.sectors-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 250px) 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sectors-count,
+.sector-form {
+  background: var(--color-filter-background);
+  border: 1px solid var(--color-green-border-medium);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.sectors-count {
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.sectors-count-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.sectors-count strong {
+  display: block;
+  color: var(--color-heading);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.sectors-count span {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sector-form {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  padding: 16px 18px;
+}
+
+.sector-form label {
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sector-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sector-form-row input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 560px;
+  height: 38px;
+  border: 2px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 0 14px;
+  outline: none;
+  background: var(--color-filter-control-background);
+  color: var(--color-text-main);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sector-form-row button,
+.sector-delete-btn {
+  height: 38px;
+  border: none;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sector-form-row button {
+  min-width: 150px;
+  background: var(--color-details-btn-background);
+}
+
+.sector-delete-btn {
+  min-width: 120px;
+  background: var(--color-danger);
+}
+
+.sector-form-row button:disabled,
+.sector-delete-btn:disabled {
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+.sectors-table-area {
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.sectors-table-area .table-wrapper {
+  height: auto;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--color-table-background);
+}
+
+.sectors-table-area .data-table th {
+  position: static;
+}
+
+.sectors-table-area .data-table td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.sector-id-column {
+  width: 90px;
+}
+
+.sectors-loading {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+  .sectors-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-form-row {
+    flex-wrap: wrap;
+  }
+}
